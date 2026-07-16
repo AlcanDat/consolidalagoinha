@@ -1,0 +1,33 @@
+<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Consolidação</title>
+<script src="https://unpkg.com/tesseract.js@5/dist/tesseract.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,sans-serif;background:#FFFFFF;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:18px}
+.card{width:100%;max-width:430px;background:#fff;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.22);overflow:hidden}
+.top{padding:18px;background:#0B3D91;color:#fff;text-align:center}
+.main{padding:18px}
+input[type=file],input[type=text]{width:100%;padding:10px;border:1px solid #d9d9d9;background:#F8F9FA;border-radius:10px;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:13px;font-weight:600;margin-top:10px}
+button{width:100%;padding:11px;margin-top:10px;border:none;border-radius:10px;background:#0B3D91;color:#fff;font-weight:700;cursor:pointer}
+button:hover{background:#082d6b}.check{margin:8px 0}#status{text-align:center;color:#0d6efd;font-weight:700;margin-top:10px}
+</style></head><body><div class="card"><div class="top"><h2>📖 Consolidação</h2><div>Igreja Batista da Lagoinha</div></div><div class="main">
+<input type=file id=imagem accept="image/*"><button onclick="lerImagem()">📷 Ler Panfleto</button><div id=status></div>
+<label>👤 Nome</label><input id=nome type=text>
+<div class=grid><div><label>🏙 Cidade</label><input id=cidade type=text></div><div><label>🏠 Bairro</label><input id=bairro type=text></div></div>
+<div class=grid><div><label>🎂 Idade</label><input id=idade type=text></div><div><label>💍 Estado Civil</label><input id=estado type=text></div></div>
+<label>📱 Celular</label><input id=celular type=text>
+<h3>Pedidos</h3>
+<div class=check><input id=c1 type=checkbox> Desejo que orem por mim</div>
+<div class=check><input id=c2 type=checkbox> Estou afastado e quero me reconciliar com Deus</div>
+<div class=check><input id=c3 type=checkbox> Quero ser um membro da Igreja Batista da Lagoinha</div>
+<button onclick="copiar()">📋 Copiar</button>
+<button onclick="whats()">📱 Enviar para WhatsApp</button>
+</div></div>
+<script>
+async function lerImagem(){const f=imagem.files[0];if(!f)return alert('Selecione uma imagem');status.textContent='Lendo...';const r=await Tesseract.recognize(f,'por');const t=r.data.text;status.textContent='Concluído';const g=c=>{let m=t.match(new RegExp(c+'\\s*:?\\s*(.+)','i'));return m?m[1].split('\n')[0].trim():''};nome.value=g('Nome');cidade.value=g('Cidade');bairro.value=g('Bairro');idade.value=g('Idade');estado.value=g('Estado Civil');celular.value=g('Celular')}
+function ficha(){return `*Ficha de Consolidação*\nNome: ${nome.value}\nCidade: ${cidade.value}\nBairro: ${bairro.value}\nIdade: ${idade.value}\nEstado Civil: ${estado.value}\nCelular: ${celular.value}\n\n${c1.checked?'✅ Desejo que orem por mim\n':''}${c2.checked?'✅ Estou afastado e quero me reconciliar com Deus\n':''}${c3.checked?'✅ Quero ser um membro da Igreja Batista da Lagoinha':''}`}
+function copiar(){navigator.clipboard.writeText(ficha());alert('Copiado!')}
+function whats(){open('https://wa.me/?text='+encodeURIComponent(ficha()),'_blank')}
+</script></body></html>
